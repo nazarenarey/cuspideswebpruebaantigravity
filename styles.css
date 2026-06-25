@@ -1,0 +1,540 @@
+/* ═══════════════════════════════════════════════════════════
+   CÚSPIDES — Landing Page Styles
+   Base design: 1440 × 1000 px per section
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────── CSS Variables ───────── */
+:root {
+  --color-bg: #F9F7F5;
+  --color-dark: #27221C;
+  --color-accent: #E74F26;
+  --color-gray: #A19484;
+
+  --ff-bricolage: 'Bricolage Grotesque', sans-serif;
+  --ff-fustat: 'Fustat', sans-serif;
+}
+
+/* ───────── Reset & Base ───────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-dark);
+  font-family: var(--ff-fustat);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HEADER — Fixed navigation bar
+   ═══════════════════════════════════════════════════════════ */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(249, 247, 245, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nav-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(12px, 1.2vw, 20px) clamp(24px, 3.5vw, 60px);
+}
+
+.nav-logo {
+  flex-shrink: 0;
+}
+
+.logo-img {
+  height: clamp(20px, 2vw, 30px);
+  width: auto;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+}
+
+.nav-menu li a {
+  font-family: var(--ff-fustat);
+  font-weight: 600;
+  font-size: clamp(13px, 1.67vw, 24px);
+  color: var(--color-dark);
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-menu li a:hover {
+  color: var(--color-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION 1 — HERO
+   ═══════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: clamp(700px, 69.44vw, 1000px); /* 1000/1440 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  /* Padding top for fixed header */
+  padding-top: clamp(60px, 5vw, 80px);
+}
+
+/* ── Hero text content ── */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: clamp(20px, 3vw, 50px) clamp(16px, 3vw, 40px) 0;
+}
+
+.hero-title {
+  font-family: var(--ff-bricolage);
+  /* Size: 148px at 1440. Use clamp to keep 2 lines */
+  font-size: clamp(36px, 10.28vw, 148px);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--color-dark);
+  margin-bottom: clamp(12px, 1.5vw, 24px);
+  white-space: nowrap;
+}
+
+.hero-line1 {
+  font-weight: 400; /* Regular */
+}
+
+.hero-line2 {
+  font-weight: 500; /* Medium */
+}
+
+.hero-subtitle {
+  font-family: var(--ff-fustat);
+  font-weight: 500;
+  font-size: clamp(16px, 2.5vw, 36px);
+  line-height: 1.35;
+  color: var(--color-dark);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ── Parallax layers ── */
+.hero-parallax {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  z-index: 5;
+}
+
+.parallax-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.parallax-back {
+  z-index: 1;
+}
+
+.parallax-front {
+  z-index: 2;
+}
+
+.parallax-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: bottom center;
+}
+
+/* ── CTA Button ── */
+.hero-cta {
+  position: absolute;
+  bottom: clamp(60px, 8vw, 120px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: #ffffff;
+  color: var(--color-dark);
+  font-family: var(--ff-fustat);
+  font-weight: 600;
+  font-size: clamp(14px, 1.74vw, 25px);
+  padding: clamp(10px, 1.1vw, 16px) clamp(24px, 2.8vw, 40px);
+  border-radius: 999px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+.cta-text {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-arrow {
+  width: clamp(12px, 1.2vw, 18px);
+  height: auto;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: 0;
+}
+
+.hero-cta:hover {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
+}
+
+.hero-cta:hover .cta-text {
+  transform: translateX(-6px);
+}
+
+.hero-cta:hover .cta-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+  margin-left: 6px;
+}
+
+/* ── Degradado de transición ── */
+.hero-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(80px, 10vw, 160px);
+  background: linear-gradient(to bottom, transparent, var(--color-bg));
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GRID TEXTURE — Shared by Nosotros & Preparación
+   ═══════════════════════════════════════════════════════════ */
+.grid-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* CSS grid pattern: fine lines */
+  background-image:
+    linear-gradient(to right,  rgba(39, 34, 28, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 34, 28, 0.04) 1px, transparent 1px);
+  background-size: clamp(30px, 3.5vw, 50px) clamp(30px, 3.5vw, 50px);
+  /* Fade edges with radial mask */
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION 2 — NOSOTROS
+   ═══════════════════════════════════════════════════════════ */
+.nosotros {
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+.nosotros-pin-wrapper {
+  /* Extra height to allow sticky scroll-reveal */
+  height: 250vh;
+}
+
+.nosotros-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nosotros-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--ff-fustat);
+  font-weight: 500;
+  font-size: clamp(24px, 4.1vw, 59px);
+  line-height: 1.35;
+  text-align: center;
+  max-width: clamp(320px, 80vw, 1100px);
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+
+/* Words start gray, transition to dark on reveal */
+.nosotros-text .word {
+  color: var(--color-gray);
+  transition: color 0.15s ease;
+}
+
+/* Active state: dark or accent */
+.nosotros-text .word.revealed {
+  color: var(--color-dark);
+}
+
+.nosotros-text .word.accent.revealed {
+  color: var(--color-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION 3 — PREPARACIÓN
+   ═══════════════════════════════════════════════════════════ */
+.preparacion {
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+.preparacion-pin-wrapper {
+  /* JS will set the actual height for scroll-jacking */
+}
+
+.preparacion-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.preparacion-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-left: clamp(24px, 5.5vw, 80px);
+  gap: clamp(30px, 4vw, 60px);
+}
+
+/* ── Info block (left side) ── */
+.preparacion-info {
+  flex-shrink: 0;
+  max-width: clamp(280px, 33vw, 480px);
+  padding-top: clamp(40px, 4vw, 60px);
+}
+
+.preparacion-label {
+  display: block;
+  font-family: var(--ff-bricolage);
+  font-weight: 400;
+  font-size: clamp(16px, 2.43vw, 35px);
+  color: var(--color-accent);
+  margin-bottom: clamp(8px, 1vw, 16px);
+}
+
+.preparacion-title {
+  font-family: var(--ff-bricolage);
+  font-weight: 500;
+  font-size: clamp(32px, 6.46vw, 93px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-dark);
+  margin-bottom: clamp(12px, 1.5vw, 24px);
+}
+
+.preparacion-subtitle {
+  font-family: var(--ff-fustat);
+  font-weight: 500;
+  font-size: clamp(15px, 2.22vw, 32px);
+  line-height: 1.35;
+  color: var(--color-dark);
+  max-width: clamp(260px, 30vw, 440px);
+}
+
+/* ── Cards viewport & track ── */
+.cards-viewport {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cards-track {
+  display: flex;
+  gap: clamp(30px, 4.2vw, 60px);
+  will-change: transform;
+}
+
+/* ── Individual card ── */
+.card {
+  flex-shrink: 0;
+  width: clamp(260px, 22vw, 320px);
+  display: flex;
+  flex-direction: column;
+  /* No background, border, or shadow — floating text */
+}
+
+.card-number {
+  font-family: var(--ff-fustat);
+  font-weight: 600;
+  font-size: clamp(60px, 12.7vw, 183px);
+  line-height: 1;
+  color: var(--color-dark);
+}
+
+.card-line {
+  width: clamp(200px, 18vw, 270px);
+  height: auto;
+  margin: clamp(4px, 0.5vw, 8px) 0;
+}
+
+.card-title {
+  font-family: var(--ff-fustat);
+  font-weight: 600;
+  font-size: clamp(24px, 4.65vw, 67px);
+  line-height: 1.1;
+  color: var(--color-dark);
+  white-space: nowrap;
+  margin-bottom: clamp(6px, 0.8vw, 12px);
+}
+
+.card-desc {
+  font-family: var(--ff-fustat);
+  font-weight: 600;
+  font-size: clamp(14px, 2.29vw, 33px);
+  line-height: 1.3;
+  color: var(--color-dark);
+  max-width: clamp(240px, 21vw, 310px);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE — Mobile / Tablet
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* ── Header ── */
+  .nav-menu {
+    display: none; /* Hide on mobile — would need hamburger in full version */
+  }
+
+  /* ── Hero ── */
+  .hero {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .hero-title {
+    white-space: normal;
+    font-size: clamp(32px, 11vw, 64px);
+  }
+
+  .hero-parallax {
+    height: 50%;
+  }
+
+  .hero-cta {
+    bottom: clamp(30px, 6vw, 60px);
+  }
+
+  /* ── Nosotros ── */
+  .nosotros-pin-wrapper {
+    height: 200vh;
+  }
+
+  .nosotros-text {
+    font-size: clamp(20px, 5.5vw, 32px);
+  }
+
+  /* ── Preparación ── */
+  .preparacion-layout {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(80px, 12vw, 100px) clamp(16px, 4vw, 24px) 0;
+    gap: clamp(20px, 3vw, 30px);
+  }
+
+  .preparacion-info {
+    max-width: 100%;
+    padding-top: 0;
+  }
+
+  .cards-viewport {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cards-track {
+    /* On mobile, allow manual horizontal scroll */
+  }
+
+  .card {
+    width: clamp(240px, 70vw, 300px);
+  }
+
+  .card-number {
+    font-size: clamp(48px, 15vw, 80px);
+  }
+
+  .card-title {
+    font-size: clamp(22px, 6vw, 36px);
+    white-space: normal;
+  }
+
+  .card-desc {
+    font-size: clamp(14px, 4vw, 18px);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(28px, 10vw, 48px);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(14px, 4vw, 20px);
+  }
+
+  .preparacion-title {
+    font-size: clamp(28px, 9vw, 48px);
+  }
+}
